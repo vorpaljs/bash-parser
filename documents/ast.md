@@ -36,7 +36,7 @@ Each AST node has a `type` property that define the type of the node.
 
 ### Token Codepoints
 
-If the source is parsed specifing the `insertLOC` option, each node contins a `loc` property that contains the starting and ending lines and columns of the node, and the start and end index of the character in the source string:
+If the source is parsed specifying the `insertLOC` option, each node contains a `loc` property that contains the starting and ending lines and columns of the node, and the start and end index of the character in the source string:
 
 ```js
 {

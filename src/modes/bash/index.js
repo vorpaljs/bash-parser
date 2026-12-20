@@ -8,7 +8,8 @@ const parameterOperators = {
 	// This is referred to as Substring Expansion.
 	// It expands to up to length characters of the value
 	// of parameter starting at the character specified by offset.
-	[`^(${name}):([^:]*):?([^:]*)$`]: {
+	// Leave :-, :=, :? and :+ to the inherited parameter operators.
+	[`^(${name}):(?![-=?+])([^:]*):?([^:]*)$`]: {
 		op: 'substring',
 		parameter: m => m[1],
 		offset: m => parseInt(m[2], 10),

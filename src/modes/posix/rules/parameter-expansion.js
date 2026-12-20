@@ -25,6 +25,11 @@ const handleParameter = (obj, match) => {
 		const bashParser = require('../../../index');
 
 		for (const prop of ret.expand) {
+			if (ret[prop] === '') {
+				ret[prop] = {text: '', type: 'Word'};
+				continue;
+			}
+
 			const ast = bashParser(ret[prop], {mode: 'word-expansion'});
 			ret[prop] = ast.commands[0].name;
 		}

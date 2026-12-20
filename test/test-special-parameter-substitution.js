@@ -27,6 +27,18 @@ test('parameter with use default value', t => {
 	});
 });
 
+test('parameter with an empty default value', t => {
+	const result = bashParser('echo "${var:-}"');
+
+	utils.checkResults(t, result.commands[0].suffix[0].expansion[0], {
+		type: 'ParameterExpansion',
+		parameter: 'var',
+		word: {text: '', type: 'Word'},
+		op: 'useDefaultValue',
+		loc: {start: 1, end: 8}
+	});
+});
+
 test('parameter with use default value if unset', t => {
 	const result = bashParser('${other-default_value}');
 

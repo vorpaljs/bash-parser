@@ -21,6 +21,18 @@ test('alias on reserved word', t => {
 	});
 });
 
+test('distinguish an empty default from a negative substring offset', t => {
+	const result = bashParser('echo ${text:-} ${text: -2}', {mode: 'bash'});
+	const suffix = result.commands[0].suffix;
+	const fallback = suffix[0].expansion[0];
+	const substring = suffix[1].expansion[0];
+
+	t.is(fallback.op, 'useDefaultValue');
+	t.deepEqual(fallback.word, {text: '', type: 'Word'});
+	t.is(substring.op, 'substring');
+	t.is(substring.offset, -2);
+});
+
 test('parameter substitution with Substring Expansion', t => {
 	const result = bashParser('echo ${text:2:4}', {mode: 'bash'})
 		.commands[0].suffix[0].expansion[0];
